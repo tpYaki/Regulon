@@ -1,0 +1,18 @@
+--- a/ctxcore/__init__.py
++++ b/ctxcore/__init__.py
+@@ -3,9 +3,8 @@
+ """
+ Core functions for pycisTarget and the SCENIC tool suite
+ """
+ 
+-from pkg_resources import DistributionNotFound, get_distribution
+-
+-try:
+-    __version__ = get_distribution("ctxcore").version
+-except DistributionNotFound:
+-    pass
++try:
++    from importlib.metadata import version
++    __version__ = version("ctxcore")
++except Exception:
++    __version__ = None
